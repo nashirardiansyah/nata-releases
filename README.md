@@ -31,6 +31,6 @@ Buku panduan dan Bantuan tersedia di dalam aplikasi (tombol Bantuan, atau F1).
 
 ## Kontak
 
-[email atau kontak]
+nashir.ardiansyah@gmail.com
 
 Hak cipta © M. Nashir Ardiansyah, Ph.D. Kode sumber tidak disertakan di repo ini. Komponen pihak ketiga berlisensi MIT atau Apache; daftarnya ada di dalam aplikasi.
