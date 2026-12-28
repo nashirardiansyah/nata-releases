@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NATA · Penyusun jadwal kuliah</title>
+<meta name="description" content="NATA adalah aplikasi desktop untuk macOS dan Windows yang menyusun jadwal kuliah dari data Excel Anda.">
+<link rel="icon" href="img-logo.png">
+<style>
+:root{--navy:#1F3864;--navy2:#16284a;--amber:#F2A516;--ink:#1c2536;--mut:#5b6b86;--bg:#f3f6fb;--line:#dfe5ee;--card:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{color:var(--navy)}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;gap:14px;height:64px}
+header img{width:36px;height:36px;border-radius:8px}
+header b{font-size:20px;letter-spacing:.02em}
+nav{margin-left:auto;display:flex;gap:22px;align-items:center}
+nav a{color:#dfe8f8;text-decoration:none;font-size:15px}
+nav a:hover{color:#fff}
+.btn{display:inline-block;background:var(--amber);color:var(--navy);font-weight:700;text-decoration:none;padding:12px 22px;border-radius:10px;border:2px solid var(--amber)}
+.btn:hover{filter:brightness(1.05)}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.btn.small{padding:8px 16px;font-size:14px}
+.hero{background:linear-gradient(160deg,var(--navy),var(--navy2) 70%);color:#fff;padding:72px 0 0}
+.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.12;margin:0 0 18px;max-width:17ch}
+.hero p{font-size:19px;color:#d5def0;max-width:56ch;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+.note{font-size:14px;color:#aebbd6;margin:0 0 44px}
+.shot{border-radius:14px 14px 0 0;box-shadow:0 -10px 60px rgba(0,0,0,.35);border:6px solid #22304d;border-bottom:0}
+section{padding:72px 0}
+h2{font-size:clamp(26px,3.4vw,36px);color:var(--navy);margin:0 0 10px;line-height:1.2}
+.lead{color:var(--mut);font-size:18px;max-width:62ch;margin:0 0 36px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#a56a00;margin:0 0 8px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.step div{padding:18px 20px 22px}
+.step h3{margin:0 0 6px;color:var(--navy);font-size:19px}
+.step p{margin:0;color:var(--mut);font-size:15.5px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;font-size:15px;margin-right:8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feat{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--amber);border-radius:12px;padding:18px 20px}
+.feat h3{margin:0 0 6px;font-size:18px;color:var(--navy)}
+.feat p{margin:0;color:var(--mut);font-size:15.5px}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.two{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.two img{border-radius:12px;border:1px solid var(--line);box-shadow:0 14px 40px rgba(31,56,100,.14)}
+.tw{overflow-x:auto;border-radius:12px}table{width:100%;min-width:640px;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15.5px}
+th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#eef2f9;color:var(--navy);font-size:13px;letter-spacing:.05em;text-transform:uppercase}
+tr:last-child td{border-bottom:0}
+.dl{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.dlc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+.dlc h3{margin:0 0 6px;color:var(--navy)}
+.dlc p{margin:0 0 14px;color:var(--mut);font-size:15.5px}
+.dlc ol{margin:0 0 16px;padding-left:20px;color:var(--ink);font-size:15.5px}
+code{background:#eef2f9;border-radius:5px;padding:2px 6px;font-size:.92em}
+footer{background:var(--navy2);color:#aebbd6;padding:32px 0;font-size:14.5px}
+footer a{color:#dfe8f8}
+@media (max-width:860px){.steps,.grid,.dl,.two{grid-template-columns:1fr}nav a:not(.btn){display:none}section{padding:52px 0}.hero{padding-top:48px}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <img src="img-logo.png" alt="Logo NATA"><b>NATA</b>
+  <nav><a href="#cara">Cara kerja</a><a href="#fitur">Fitur</a><a href="#lisensi">Lisensi</a><a class="btn small" href="#unduh">Unduh</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <h1>Jadwal kuliah selesai, tanpa begadang.</h1>
+  <p>NATA menyusun jadwal kuliah dari data Excel Anda: tempel daftar kuliah, isi ruang, lalu tekan Jadwalkan. Berjalan di komputer Anda sendiri, di macOS dan Windows.</p>
+  <div class="cta"><a class="btn" href="#unduh">Unduh NATA 1.0</a><a class="btn ghost" href="#cara">Lihat cara kerjanya</a></div>
+  <p class="note">Langsung bisa dicoba sebagai Demo. Gratis satu tahun untuk mahasiswa dan dosen.</p>
+  <img class="shot" src="img-hasil.jpg" alt="Ringkasan hasil di NATA: semua jam kuliah terjadwal tanpa pelanggaran aturan" width="1280" height="720">
+</div></div>
+
+<section id="cara"><div class="wrap">
+  <p class="eyebrow">Cara kerja</p>
+  <h2>Tiga langkah dari daftar kuliah sampai jadwal</h2>
+  <p class="lead">Tidak perlu belajar format baru. Data yang sudah ada di Excel atau spreadsheet tinggal ditempel.</p>
+  <div class="steps">
+    <div class="step"><img src="img-tempel.jpg" alt="Daftar kuliah yang ditempel dari Excel" loading="lazy"><div><h3><span class="num">1</span>Tempel daftar kuliah</h3><p>Dosen, mata kuliah, kelas, dan jumlah jam disalin dari Excel lalu ditempel ke NATA.</p></div></div>
+    <div class="step"><img src="img-jadwalkan.jpg" alt="Halaman Jadwalkan di NATA" loading="lazy"><div><h3><span class="num">2</span>Isi ruang, lalu Jadwalkan</h3><p>NATA memeriksa datanya dulu, lalu mencari jadwal tanpa bentrok dosen, kelas, maupun ruang.</p></div></div>
+    <div class="step"><img src="img-jadwal.jpg" alt="Jadwal mingguan sebuah kelompok riset" loading="lazy"><div><h3><span class="num">3</span>Baca dan bagikan hasilnya</h3><p>Lihat jadwal per dosen, kelas, atau ruang, cari nama, bandingkan berdampingan, lalu ekspor.</p></div></div>
+  </div>
+</div></section>
+
+<section id="fitur" class="alt"><div class="wrap">
+  <p class="eyebrow">Fitur</p>
+  <h2>Dibuat untuk masalah nyata di program studi</h2>
+  <p class="lead">Jadwal jarang selesai dalam sekali jalan. NATA menyiapkan jalan untuk hal-hal yang biasanya membuat jadwal dibongkar lagi.</p>
+  <div class="grid">
+    <div class="feat"><h3>Perbaiki, bukan mengulang</h3><p>Seorang dosen mendadak tidak bisa hari Selasa? Tutup harinya, pilih Perbaiki. Hanya kuliah yang terdampak yang pindah.</p></div>
+    <div class="feat"><h3>Riset bersama</h3><p>Kelompok riset mendapat waktu bersama, saat semua anggotanya sama-sama kosong.</p></div>
+    <div class="feat"><h3>Tukar kelas</h3><p>Bila jadwal terkendala, NATA boleh menukar kelas di antara dosen pengampu mata kuliah yang sama.</p></div>
+    <div class="feat"><h3>Aturan tiga tingkat</h3><p>Aturan umum, aturan per kelompok dosen, dan pengecualian per dosen. Yang paling khusus yang berlaku.</p></div>
+    <div class="feat"><h3>Periksa dan saran</h3><p>Data diperiksa sebelum dijadwalkan. Bila ada kuliah yang tidak muat, NATA menguji aturan mana yang bisa dilonggarkan.</p></div>
+    <div class="feat"><h3>Editor ketersediaan</h3><p>Tandai hari dan jam untuk dosen, kelas, ruang, dan mata kuliah langsung di kisi mingguan.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap two">
+  <div>
+    <p class="eyebrow">Bantuan</p>
+    <h2>Bingung? Tanyakan dengan kalimat biasa</h2>
+    <p class="lead" style="margin-bottom:18px">Bantuan NATA bekerja tanpa internet. Tulis masalah Anda, baca langkahnya, lalu biarkan NATA menunjukkan tempatnya di layar.</p>
+    <p style="color:var(--mut);margin:0">Tersedia juga <b style="color:var(--ink)">Asisten NATA</b>, AI yang berjalan di komputer Anda sendiri dan menyusun jawaban khusus untuk pertanyaan Anda. Tidak ada data yang dikirim keluar; internet hanya dipakai saat mengunduh modelnya (sekitar 2,4 GB).</p>
+  </div>
+  <img src="img-bantuan.jpg" alt="Panel Bantuan NATA menjawab pertanyaan dengan langkah bernomor" loading="lazy" width="1280" height="720">
+</div></section>
+
+<section id="lisensi" class="alt"><div class="wrap">
+  <p class="eyebrow">Lisensi</p>
+  <h2>Mulai dari Demo, naik saat Anda siap</h2>
+  <p class="lead">NATA langsung berjalan sebagai Demo setelah dipasang. Lisensi diajukan di Portal Lisensi; masuknya cukup dengan kode yang dikirim ke email.</p>
+  <div class="tw"><table>
+    <tr><th>Paket</th><th>Untuk</th><th>Biaya</th><th>Batas</th><th>Perangkat</th></tr>
+    <tr><td><b>Demo</b></td><td>Siapa saja, langsung dari unduhan</td><td>Gratis</td><td>150 jam kuliah, 15 kelas, 30 dosen; tanda air di hasil</td><td>–</td></tr>
+    <tr><td><b>Education</b></td><td>Mahasiswa dan dosen</td><td>Gratis, satu tahun</td><td>Tanpa batas, ekspor Excel</td><td>2</td></tr>
+    <tr><td><b>Komersial</b></td><td>Kampus, biro jadwal, konsultan</td><td>Bulanan atau tahunan</td><td>Tanpa batas, ekspor Excel</td><td>3</td></tr>
+  </table></div>
+  <p style="margin:26px 0 0"><a class="btn" href="https://script.google.com/macros/s/AKfycbwLCaJqPzsRf4bFcO1EBy-vP3QVNf3CB6ewvSg53kSRcmWndyIOgk3pVUXga2uEIGgNmg/exec" rel="noopener">Buka Portal Lisensi</a></p>
+</div></section>
+
+<section id="unduh"><div class="wrap">
+  <p class="eyebrow">Unduh</p>
+  <h2>Pasang NATA 1.0</h2>
+  <p class="lead">Pemasang tersedia di halaman rilis. NATA belum ditandatangani dengan sertifikat kode, jadi sistem akan bertanya sekali saat pertama dibuka; langkahnya ada di bawah.</p>
+  <div class="dl">
+    <div class="dlc">
+      <h3>macOS</h3>
+      <p>macOS 13 atau lebih baru, Apple Silicon.</p>
+      <ol>
+        <li>Buka berkas <code>.dmg</code>, seret NATA ke Applications.</li>
+        <li>Bila macOS menolak, pilih Cancel dan buka Terminal.</li>
+        <li>Ketik <code>xattr -cr </code> (dengan spasi di akhir), seret NATA dari Applications ke Terminal, tekan Enter.</li>
+        <li>Buka NATA lagi. Cukup sekali per komputer.</li>
+      </ol>
+      <a class="btn rilis" href="#">Unduh untuk Mac</a>
+    </div>
+    <div class="dlc">
+      <h3>Windows</h3>
+      <p>Windows 10 atau 11, 64-bit.</p>
+      <ol>
+        <li>Jalankan berkas pemasang <code>.exe</code>.</li>
+        <li>Bila muncul "Windows protected your PC", klik <b>More info</b>.</li>
+        <li>Klik <b>Run anyway</b>, lalu ikuti pemasang sampai Finish.</li>
+      </ol>
+      <a class="btn rilis" href="#">Unduh untuk Windows</a>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p style="margin:0 0 6px"><b style="color:#fff">NATA</b> · Penyusun jadwal kuliah</p>
+  <p style="margin:0">Hak cipta © M. Nashir Ardiansyah, Ph.D. · <a class="rilis" href="#">Semua rilis</a> · <a href="https://script.google.com/macros/s/AKfycbwLCaJqPzsRf4bFcO1EBy-vP3QVNf3CB6ewvSg53kSRcmWndyIOgk3pVUXga2uEIGgNmg/exec" rel="noopener">Portal Lisensi</a></p>
+</div></footer>
+
+<script>
+// Tautan unduhan menuju halaman rilis repo ini. Di GitHub Pages alamatnya <pengguna>.github.io/<repo>/, jadi nama pengguna dan repo dibaca dari alamat halaman.
+(function () {
+  var REPO = '';   // isi 'pengguna/nama-repo' bila halaman ini dipasang di tempat lain
+  var m = /^([^.]+)\.github\.io$/.exec(location.hostname), seg = location.pathname.split('/').filter(Boolean)[0];
+  var repo = REPO || (m && seg ? m[1] + '/' + seg : '');
+  var url = repo ? 'https://github.com/' + repo + '/releases/latest' : '';
+  document.querySelectorAll('a.rilis').forEach(function (a) { if (url) a.href = url; else { a.removeAttribute('href'); a.style.opacity = .6; a.title = 'Tautan aktif setelah halaman ini dipasang di GitHub Pages'; } });
+})();
+</script>
+</body>
+</html>
