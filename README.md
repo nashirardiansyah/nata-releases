@@ -26,11 +26,13 @@ NATA langsung berjalan sebagai **Demo** (150 jam kuliah, 15 kelas, 30 dosen; tan
 
 ## Belajar
 
-Seri video "Belajar NATA": [tautan playlist]
+Film pengantar: https://youtu.be/ii3nyWzFyWQ  
+Seri video "Belajar NATA" (14 video): https://www.youtube.com/playlist?list=PLT5VtaNC4PXc  
+Halaman depan: https://nashirardiansyah.github.io/nata-releases/
 Buku panduan dan Bantuan tersedia di dalam aplikasi (tombol Bantuan, atau F1).
 
 ## Kontak
 
-nashir.ardiansyah@gmail.com
+[email atau kontak]
 
 Hak cipta © M. Nashir Ardiansyah, Ph.D. Kode sumber tidak disertakan di repo ini. Komponen pihak ketiga berlisensi MIT atau Apache; daftarnya ada di dalam aplikasi.

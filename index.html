@@ -31,7 +31,7 @@ nav a:hover{color:#fff}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}
 .note{font-size:14px;color:#aebbd6;margin:0 0 44px}
 .shot{border-radius:14px 14px 0 0;box-shadow:0 -10px 60px rgba(0,0,0,.35);border:6px solid #22304d;border-bottom:0}
-section{padding:72px 0}
+section{padding:72px 0;scroll-margin-top:64px}
 h2{font-size:clamp(26px,3.4vw,36px);color:var(--navy);margin:0 0 10px;line-height:1.2}
 .lead{color:var(--mut);font-size:18px;max-width:62ch;margin:0 0 36px}
 .eyebrow{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#a56a00;margin:0 0 8px}
@@ -45,6 +45,7 @@ h2{font-size:clamp(26px,3.4vw,36px);color:var(--navy);margin:0 0 10px;line-heigh
 .feat{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--amber);border-radius:12px;padding:18px 20px}
 .feat h3{margin:0 0 6px;font-size:18px;color:var(--navy)}
 .feat p{margin:0;color:var(--mut);font-size:15.5px}
+.vid{position:relative;aspect-ratio:16/9;max-width:960px;border-radius:14px;overflow:hidden;box-shadow:0 14px 40px rgba(31,56,100,.18);background:#0c1730}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .two{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
 .two img{border-radius:12px;border:1px solid var(--line);box-shadow:0 14px 40px rgba(31,56,100,.14)}
@@ -67,7 +68,7 @@ footer a{color:#dfe8f8}
 
 <header><div class="wrap">
   <img src="img-logo.png" alt="Logo NATA"><b>NATA</b>
-  <nav><a href="#cara">Cara kerja</a><a href="#fitur">Fitur</a><a href="#lisensi">Lisensi</a><a class="btn small" href="#unduh">Unduh</a></nav>
+  <nav><a href="#cara">Cara kerja</a><a href="#video">Video</a><a href="#fitur">Fitur</a><a href="#lisensi">Lisensi</a><a class="btn small" href="#unduh">Unduh</a></nav>
 </div></header>
 
 <div class="hero"><div class="wrap">
@@ -89,7 +90,15 @@ footer a{color:#dfe8f8}
   </div>
 </div></section>
 
-<section id="fitur" class="alt"><div class="wrap">
+<section id="video" class="alt"><div class="wrap">
+  <p class="eyebrow">Tonton</p>
+  <h2>Semalaman menyusun jadwal, lalu datang NATA</h2>
+  <p class="lead">Film pendek tiga menit: Bu Puspa, Pak Ron, dan Mbak Gia memperlihatkan NATA dari masalah sampai jadwal jadi.</p>
+  <div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/ii3nyWzFyWQ" title="NATA · Film pengantar" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+  <p style="margin:26px 0 0"><a class="btn" href="https://www.youtube.com/playlist?list=PLT5VtaNC4PXc" rel="noopener">Tonton seri Belajar NATA (14 video)</a></p>
+</div></section>
+
+<section id="fitur"><div class="wrap">
   <p class="eyebrow">Fitur</p>
   <h2>Dibuat untuk masalah nyata di program studi</h2>
   <p class="lead">Jadwal jarang selesai dalam sekali jalan. NATA menyiapkan jalan untuk hal-hal yang biasanya membuat jadwal dibongkar lagi.</p>
@@ -103,7 +112,7 @@ footer a{color:#dfe8f8}
   </div>
 </div></section>
 
-<section><div class="wrap two">
+<section class="alt"><div class="wrap two">
   <div>
     <p class="eyebrow">Bantuan</p>
     <h2>Bingung? Tanyakan dengan kalimat biasa</h2>
@@ -113,7 +122,7 @@ footer a{color:#dfe8f8}
   <img src="img-bantuan.jpg" alt="Panel Bantuan NATA menjawab pertanyaan dengan langkah bernomor" loading="lazy" width="1280" height="720">
 </div></section>
 
-<section id="lisensi" class="alt"><div class="wrap">
+<section id="lisensi"><div class="wrap">
   <p class="eyebrow">Lisensi</p>
   <h2>Mulai dari Demo, naik saat Anda siap</h2>
   <p class="lead">NATA langsung berjalan sebagai Demo setelah dipasang. Lisensi diajukan di Portal Lisensi; masuknya cukup dengan kode yang dikirim ke email.</p>
@@ -126,7 +135,7 @@ footer a{color:#dfe8f8}
   <p style="margin:26px 0 0"><a class="btn" href="https://script.google.com/macros/s/AKfycbwLCaJqPzsRf4bFcO1EBy-vP3QVNf3CB6ewvSg53kSRcmWndyIOgk3pVUXga2uEIGgNmg/exec" rel="noopener">Buka Portal Lisensi</a></p>
 </div></section>
 
-<section id="unduh"><div class="wrap">
+<section id="unduh" class="alt"><div class="wrap">
   <p class="eyebrow">Unduh</p>
   <h2>Pasang NATA 1.0</h2>
   <p class="lead">Pemasang tersedia di halaman rilis. NATA belum ditandatangani dengan sertifikat kode, jadi sistem akan bertanya sekali saat pertama dibuka; langkahnya ada di bawah.</p>
@@ -157,7 +166,7 @@ footer a{color:#dfe8f8}
 
 <footer><div class="wrap">
   <p style="margin:0 0 6px"><b style="color:#fff">NATA</b> · Penyusun jadwal kuliah</p>
-  <p style="margin:0">Hak cipta © M. Nashir Ardiansyah, Ph.D. · <a class="rilis" href="#">Semua rilis</a> · <a href="https://script.google.com/macros/s/AKfycbwLCaJqPzsRf4bFcO1EBy-vP3QVNf3CB6ewvSg53kSRcmWndyIOgk3pVUXga2uEIGgNmg/exec" rel="noopener">Portal Lisensi</a></p>
+  <p style="margin:0">Hak cipta © M. Nashir Ardiansyah, Ph.D. · <a class="rilis" href="#">Semua rilis</a> · <a href="https://www.youtube.com/playlist?list=PLT5VtaNC4PXc" rel="noopener">Video</a> · <a href="https://script.google.com/macros/s/AKfycbwLCaJqPzsRf4bFcO1EBy-vP3QVNf3CB6ewvSg53kSRcmWndyIOgk3pVUXga2uEIGgNmg/exec" rel="noopener">Portal Lisensi</a></p>
 </div></footer>
 
 <script>
