@@ -53,6 +53,7 @@ h2{font-size:clamp(26px,3.4vw,36px);color:var(--navy);margin:0 0 10px;line-heigh
 th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}
 th{background:#eef2f9;color:var(--navy);font-size:13px;letter-spacing:.05em;text-transform:uppercase}
 tr:last-child td{border-bottom:0}
+.langkah{display:grid;gap:14px}.langkah div{display:flex;gap:6px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}.langkah p{margin:0;color:var(--mut);font-size:15.5px}.langkah b{color:var(--navy)}.langkah .num{flex:none}
 .dl{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
 .dlc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
 .dlc h3{margin:0 0 6px;color:var(--navy)}
@@ -76,7 +77,7 @@ footer a{color:#dfe8f8}
   <h1>Jadwal kuliah selesai, tanpa begadang.</h1>
   <p>NATA menyusun jadwal kuliah dari data Excel Anda: tempel daftar kuliah, isi ruang, lalu tekan Jadwalkan. Berjalan di komputer Anda sendiri, di macOS dan Windows.</p>
   <div class="cta"><a class="btn" href="#unduh">Unduh NATA 1.0</a><a class="btn ghost" href="#cara">Lihat cara kerjanya</a></div>
-  <p class="note">Langsung bisa dicoba sebagai Demo. Gratis satu tahun untuk mahasiswa dan dosen.</p>
+  <p class="note">Tersedia lisensi akademik untuk mahasiswa dan dosen.</p>
   <img class="shot" src="img-hasil.jpg" alt="Ringkasan hasil di NATA: semua jam kuliah terjadwal tanpa pelanggaran aturan" width="1280" height="720">
 </div></div>
 
@@ -123,17 +124,19 @@ footer a{color:#dfe8f8}
   <img src="img-bantuan.jpg" alt="Panel Bantuan NATA menjawab pertanyaan dengan langkah bernomor" loading="lazy" width="1280" height="720">
 </div></section>
 
-<section id="lisensi"><div class="wrap">
-  <p class="eyebrow">Lisensi</p>
-  <h2>Mulai dari Demo, naik saat Anda siap</h2>
-  <p class="lead">NATA langsung berjalan sebagai Demo setelah dipasang. Lisensi diajukan di Portal Lisensi; masuknya cukup dengan kode yang dikirim ke email.</p>
-  <div class="tw"><table>
-    <tr><th>Paket</th><th>Untuk</th><th>Biaya</th><th>Batas</th><th>Perangkat</th></tr>
-    <tr><td><b>Demo</b></td><td>Siapa saja, langsung dari unduhan</td><td>Gratis</td><td>150 jam kuliah, 15 kelas, 30 dosen; tanda air di hasil</td><td>–</td></tr>
-    <tr><td><b>Education</b></td><td>Mahasiswa dan dosen</td><td>Gratis, satu tahun</td><td>Tanpa batas, ekspor Excel</td><td>2</td></tr>
-    <tr><td><b>Komersial</b></td><td>Kampus, biro jadwal, konsultan</td><td>Bulanan atau tahunan</td><td>Tanpa batas, ekspor Excel</td><td>3</td></tr>
-  </table></div>
-  <p style="margin:26px 0 0"><a class="btn" href="https://script.google.com/macros/s/AKfycbwLCaJqPzsRf4bFcO1EBy-vP3QVNf3CB6ewvSg53kSRcmWndyIOgk3pVUXga2uEIGgNmg/exec" rel="noopener">Buka Portal Lisensi</a></p>
+<section id="lisensi"><div class="wrap two">
+  <div>
+    <p class="eyebrow">Lisensi</p>
+    <h2>Lisensi akademik untuk mahasiswa dan dosen</h2>
+    <p class="lead" style="margin-bottom:18px">Ajukan lisensi akademik (Education) di Portal Lisensi dengan email kampus, atau dengan kartu mahasiswa maupun surat keterangan dosen. Masuknya cukup dengan kode yang dikirim ke email, tanpa kata sandi.</p>
+    <p style="color:var(--mut);margin:0 0 26px">Setelah dipasang, NATA berjalan dalam mode Demo sampai lisensi diaktifkan. Untuk pemakaian oleh kampus atau lembaga, silakan hubungi kami.</p>
+    <a class="btn" href="https://script.google.com/macros/s/AKfycbwLCaJqPzsRf4bFcO1EBy-vP3QVNf3CB6ewvSg53kSRcmWndyIOgk3pVUXga2uEIGgNmg/exec" rel="noopener">Buka Portal Lisensi</a>
+  </div>
+  <div class="langkah">
+    <div><span class="num">1</span><p><b>Masuk ke Portal Lisensi</b><br>Isi email, lalu masukkan kode yang dikirim.</p></div>
+    <div><span class="num">2</span><p><b>Ajukan lisensi akademik</b><br>Lengkapi data kampus dan status Anda.</p></div>
+    <div><span class="num">3</span><p><b>Aktifkan di NATA</b><br>Tempel kode lisensi yang Anda terima, lalu tekan Aktifkan.</p></div>
+  </div>
 </div></section>
 
 <section id="unduh" class="alt"><div class="wrap">

@@ -22,7 +22,7 @@ Nama berkas di atas mengikuti rilis yang tersedia; lihat halaman Releases untuk 
 
 ## Lisensi
 
-NATA langsung berjalan sebagai **Demo** (150 jam kuliah, 15 kelas, 30 dosen; tanda air di hasil). Paket **Education** gratis satu tahun untuk mahasiswa dan dosen, dan tersedia paket **Komersial**. Ajukan di [Portal Lisensi](https://script.google.com/macros/s/AKfycbwLCaJqPzsRf4bFcO1EBy-vP3QVNf3CB6ewvSg53kSRcmWndyIOgk3pVUXga2uEIGgNmg/exec).
+Tersedia lisensi akademik (Education) untuk mahasiswa dan dosen; ajukan di [Portal Lisensi](https://script.google.com/macros/s/AKfycbwLCaJqPzsRf4bFcO1EBy-vP3QVNf3CB6ewvSg53kSRcmWndyIOgk3pVUXga2uEIGgNmg/exec). Setelah dipasang, NATA berjalan dalam mode Demo sampai lisensi diaktifkan. Untuk pemakaian oleh kampus atau lembaga, silakan hubungi kami.
 
 ## Belajar
 
