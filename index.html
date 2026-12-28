@@ -58,6 +58,7 @@ tr:last-child td{border-bottom:0}
 .dlc h3{margin:0 0 6px;color:var(--navy)}
 .dlc p{margin:0 0 14px;color:var(--mut);font-size:15.5px}
 .dlc ol{margin:0 0 16px;padding-left:20px;color:var(--ink);font-size:15.5px}
+.berkas{margin:10px 0 0 !important;font-size:13.5px !important;color:var(--mut)}
 code{background:#eef2f9;border-radius:5px;padding:2px 6px;font-size:.92em}
 footer{background:var(--navy2);color:#aebbd6;padding:32px 0;font-size:14.5px}
 footer a{color:#dfe8f8}
@@ -138,7 +139,7 @@ footer a{color:#dfe8f8}
 <section id="unduh" class="alt"><div class="wrap">
   <p class="eyebrow">Unduh</p>
   <h2>Pasang NATA 1.0</h2>
-  <p class="lead">Pemasang tersedia di halaman rilis. NATA belum ditandatangani dengan sertifikat kode, jadi sistem akan bertanya sekali saat pertama dibuka; langkahnya ada di bawah.</p>
+  <p class="lead">Kedua pemasang sudah termasuk Asisten NATA. NATA belum ditandatangani dengan sertifikat kode, jadi sistem akan bertanya sekali saat pertama dibuka; langkahnya ada di bawah.</p>
   <div class="dl">
     <div class="dlc">
       <h3>macOS</h3>
@@ -149,7 +150,7 @@ footer a{color:#dfe8f8}
         <li>Ketik <code>xattr -cr </code> (dengan spasi di akhir), seret NATA dari Applications ke Terminal, tekan Enter.</li>
         <li>Buka NATA lagi. Cukup sekali per komputer.</li>
       </ol>
-      <a class="btn rilis" href="#">Unduh untuk Mac</a>
+      <a class="btn unduh" data-os="mac" href="#">Unduh untuk Mac</a><p class="berkas" data-os="mac"></p>
     </div>
     <div class="dlc">
       <h3>Windows</h3>
@@ -159,7 +160,7 @@ footer a{color:#dfe8f8}
         <li>Bila muncul "Windows protected your PC", klik <b>More info</b>.</li>
         <li>Klik <b>Run anyway</b>, lalu ikuti pemasang sampai Finish.</li>
       </ol>
-      <a class="btn rilis" href="#">Unduh untuk Windows</a>
+      <a class="btn unduh" data-os="win" href="#">Unduh untuk Windows</a><p class="berkas" data-os="win"></p>
     </div>
   </div>
 </div></section>
@@ -170,13 +171,16 @@ footer a{color:#dfe8f8}
 </div></footer>
 
 <script>
-// Tautan unduhan menuju halaman rilis repo ini. Di GitHub Pages alamatnya <pengguna>.github.io/<repo>/, jadi nama pengguna dan repo dibaca dari alamat halaman.
+// Tombol unduh langsung ke berkas rilis. SAAT ADA VERSI BARU: ubah VERSI dan nama berkas di bawah ini.
 (function () {
-  var REPO = '';   // isi 'pengguna/nama-repo' bila halaman ini dipasang di tempat lain
-  var m = /^([^.]+)\.github\.io$/.exec(location.hostname), seg = location.pathname.split('/').filter(Boolean)[0];
-  var repo = REPO || (m && seg ? m[1] + '/' + seg : '');
-  var url = repo ? 'https://github.com/' + repo + '/releases/latest' : '';
-  document.querySelectorAll('a.rilis').forEach(function (a) { if (url) a.href = url; else { a.removeAttribute('href'); a.style.opacity = .6; a.title = 'Tautan aktif setelah halaman ini dipasang di GitHub Pages'; } });
+  var VERSI = '1.0.0';
+  var BERKAS = { mac: 'NATA-Asisten-' + VERSI + '-arm64.dmg', win: 'NATA-Asisten-' + VERSI + '-x64.exe' };
+  var UKURAN = { mac: '153 MB', win: '140 MB' };
+  var REPO = 'nashirardiansyah/nata-releases';
+  var dasar = 'https://github.com/' + REPO + '/releases';
+  document.querySelectorAll('a.unduh').forEach(function (a) { var os = a.getAttribute('data-os'); a.href = dasar + '/download/v' + VERSI + '/' + BERKAS[os]; });
+  document.querySelectorAll('p.berkas').forEach(function (p) { var os = p.getAttribute('data-os'); p.textContent = BERKAS[os] + ' · ' + UKURAN[os] + ' · versi ' + VERSI; });
+  document.querySelectorAll('a.rilis').forEach(function (a) { a.href = dasar + '/latest'; });
 })();
 </script>
 </body>
