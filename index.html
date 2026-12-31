@@ -25,12 +25,19 @@ nav a:hover{color:#fff}
 .btn:hover{filter:brightness(1.05)}
 .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
 .btn.small{padding:8px 16px;font-size:14px}
-.hero{background:linear-gradient(160deg,var(--navy),var(--navy2) 70%);color:#fff;padding:72px 0 0}
-.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.12;margin:0 0 18px;max-width:17ch}
-.hero p{font-size:19px;color:#d5def0;max-width:56ch;margin:0 0 28px}
+.hero{position:relative;min-height:calc(100vh - 64px);min-height:calc(100svh - 64px);display:flex;align-items:flex-end;background:var(--navy2);color:#fff;overflow:hidden}
+.heroVid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.heroShade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,23,48,.72) 0%,rgba(12,23,48,.35) 55%,rgba(12,23,48,0) 80%),linear-gradient(180deg,rgba(12,23,48,.2) 0%,rgba(12,23,48,.3) 45%,rgba(12,23,48,.9) 100%)}
+.heroIn{position:relative;width:100%;padding-top:48px;padding-bottom:84px}
+.hero h1{font-size:clamp(34px,5.6vw,64px);line-height:1.08;margin:0 0 18px;max-width:17ch;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+.hero p{font-size:19px;color:#e3eaf7;max-width:56ch;margin:0 0 26px;text-shadow:0 1px 12px rgba(0,0,0,.5)}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}
-.note{font-size:14px;color:#aebbd6;margin:0 0 44px}
-.shot{border-radius:14px 14px 0 0;box-shadow:0 -10px 60px rgba(0,0,0,.35);border:6px solid #22304d;border-bottom:0}
+.note{font-size:14px;color:#c3cee4;margin:0}
+.heroDown{position:absolute;left:50%;bottom:22px;width:26px;height:42px;margin-left:-13px;border:2px solid rgba(255,255,255,.7);border-radius:14px}
+.heroDown span{position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:gulir 1.8s infinite}
+@keyframes gulir{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+.heroPause{position:absolute;right:20px;bottom:20px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(12,23,48,.5);color:#fff;font-size:12px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.heroDown span{animation:none}}
 section{padding:72px 0;scroll-margin-top:64px}
 h2{font-size:clamp(26px,3.4vw,36px);color:var(--navy);margin:0 0 10px;line-height:1.2}
 .lead{color:var(--mut);font-size:18px;max-width:62ch;margin:0 0 36px}
@@ -63,7 +70,7 @@ tr:last-child td{border-bottom:0}
 code{background:#eef2f9;border-radius:5px;padding:2px 6px;font-size:.92em}
 footer{background:var(--navy2);color:#aebbd6;padding:32px 0;font-size:14.5px}
 footer a{color:#dfe8f8}
-@media (max-width:860px){.steps,.grid,.dl,.two{grid-template-columns:1fr}nav a:not(.btn){display:none}section{padding:52px 0}.hero{padding-top:48px}}
+@media (max-width:860px){.steps,.grid,.dl,.two{grid-template-columns:1fr}nav a:not(.btn){display:none}section{padding:52px 0}.heroIn{padding-bottom:72px}}
 </style>
 </head>
 <body>
@@ -73,13 +80,18 @@ footer a{color:#dfe8f8}
   <nav><a href="#cara">Cara kerja</a><a href="#video">Video</a><a href="#fitur">Fitur</a><a href="#lisensi">Lisensi</a><a class="btn small" href="#unduh">Unduh</a></nav>
 </div></header>
 
-<div class="hero"><div class="wrap">
-  <h1>Jadwal kuliah selesai, tanpa begadang.</h1>
-  <p>NATA menyusun jadwal kuliah dari data Excel Anda: tempel daftar kuliah, isi ruang, lalu tekan Jadwalkan. Berjalan di komputer Anda sendiri, di macOS dan Windows.</p>
-  <div class="cta"><a class="btn" href="#unduh">Unduh NATA 1.0</a><a class="btn ghost" href="#cara">Lihat cara kerjanya</a></div>
-  <p class="note">Tersedia lisensi akademik untuk mahasiswa dan dosen.</p>
-  <img class="shot" src="img-hasil.jpg" alt="Ringkasan hasil di NATA: semua jam kuliah terjadwal tanpa pelanggaran aturan" width="1280" height="720">
-</div></div>
+<div class="hero">
+  <video class="heroVid" autoplay muted loop playsinline preload="metadata" poster="img-hero.jpg" aria-hidden="true"><source src="hero.mp4" type="video/mp4"></video>
+  <div class="heroShade"></div>
+  <div class="wrap heroIn">
+    <h1>Jadwal kuliah selesai, tanpa begadang.</h1>
+    <p>NATA menyusun jadwal kuliah dari data Excel Anda: tempel daftar kuliah, isi ruang, lalu tekan Jadwalkan. Berjalan di komputer Anda sendiri, di macOS dan Windows.</p>
+    <div class="cta"><a class="btn" href="#unduh">Unduh NATA</a><a class="btn ghost" href="#video">▶ Tonton filmnya</a></div>
+    <p class="note">Tersedia lisensi akademik untuk mahasiswa dan dosen.</p>
+  </div>
+  <a class="heroDown" href="#cara" aria-label="Gulir ke bawah"><span></span></a>
+  <button class="heroPause" type="button" aria-label="Jeda video latar">❚❚</button>
+</div>
 
 <section id="cara"><div class="wrap">
   <p class="eyebrow">Cara kerja</p>
@@ -141,7 +153,7 @@ footer a{color:#dfe8f8}
 
 <section id="unduh" class="alt"><div class="wrap">
   <p class="eyebrow">Unduh</p>
-  <h2>Pasang NATA 1.0</h2>
+  <h2>Pasang NATA</h2>
   <p class="lead">Kedua pemasang sudah termasuk Asisten NATA. NATA belum ditandatangani dengan sertifikat kode, jadi sistem akan bertanya sekali saat pertama dibuka; langkahnya ada di bawah.</p>
   <div class="dl">
     <div class="dlc">
@@ -174,9 +186,17 @@ footer a{color:#dfe8f8}
 </div></footer>
 
 <script>
+// Video latar: jeda/putar, dan tidak diputar otomatis bila pengunjung meminta gerak dikurangi
+(function () {
+  var v = document.querySelector('.heroVid'), b = document.querySelector('.heroPause'); if (!v || !b) return;
+  var set = function () { b.textContent = v.paused ? '▶' : '❚❚'; b.setAttribute('aria-label', v.paused ? 'Putar video latar' : 'Jeda video latar'); };
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+  b.onclick = function () { if (v.paused) v.play(); else v.pause(); };
+  v.addEventListener('play', set); v.addEventListener('pause', set); set();
+})();
 // Tombol unduh langsung ke berkas rilis. SAAT ADA VERSI BARU: ubah VERSI dan nama berkas di bawah ini.
 (function () {
-  var VERSI = '1.0.0';
+  var VERSI = '1.0.1';
   var BERKAS = { mac: 'NATA-Asisten-' + VERSI + '-arm64.dmg', win: 'NATA-Asisten-' + VERSI + '-x64.exe' };
   var UKURAN = { mac: '153 MB', win: '140 MB' };
   var REPO = 'nashirardiansyah/nata-releases';
